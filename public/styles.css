@@ -471,9 +471,10 @@ h1, h2, h3, p { margin-top: 0; }
 
 /* Formulário de identificação antes do WhatsApp */
 [hidden] { display: none !important; }
+body.modal-open { overflow: hidden; }
 .lead-modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; }
 .lead-modal-backdrop { position: absolute; inset: 0; background: rgba(10, 35, 42, .68); backdrop-filter: blur(3px); }
-.lead-modal-card { position: relative; width: min(100%, 470px); padding: 35px 34px 30px; color: #17383f; background: #fbf9f5; box-shadow: 0 24px 80px rgba(4, 25, 30, .3); }
+.lead-modal-card { position: relative; width: min(100%, 470px); max-height: calc(100dvh - 28px); overflow: auto; padding: 35px 34px 30px; color: #17383f; background: #fbf9f5; box-shadow: 0 24px 80px rgba(4, 25, 30, .3); animation: lead-modal-in .2s ease-out both; }
 .lead-modal-card h2 { max-width: 330px; margin: 4px 0 12px; font-family: "Playfair Display", serif; font-size: clamp(30px, 5vw, 42px); font-weight: 600; line-height: 1.08; }
 .lead-modal-intro { max-width: 390px; margin: 0 0 22px; color: #4e6569; font-size: 14px; line-height: 1.65; }
 .lead-modal-close { position: absolute; top: 13px; right: 16px; width: 36px; height: 36px; border: 0; color: #17383f; background: transparent; font-size: 29px; line-height: 1; cursor: pointer; }
@@ -484,6 +485,7 @@ h1, h2, h3, p { margin-top: 0; }
 .lead-error { min-height: 20px; margin: 3px 0 0; color: #a63831; font-size: 12px; }
 .lead-modal-submit { width: 100%; justify-content: center; margin-top: 2px; border: 0; cursor: pointer; }
 .lead-modal-privacy { display: block; margin-top: 11px; color: #6c7c7e; font-size: 11px; line-height: 1.5; text-align: center; }
+@keyframes lead-modal-in { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
 @media (max-width: 500px) {
   .lead-modal { padding: 12px; }
   .lead-modal-card { padding: 31px 22px 24px; }
